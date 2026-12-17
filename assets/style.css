@@ -131,7 +131,7 @@ p { margin: 0 0 1em; }
 .frame::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217, 182, 108, 0.55); pointer-events: none; }
 
 section { position: relative; }
-.home, .menu, .away, .work, .team, .visit { padding: clamp(80px, 10vw, 140px) 0; }
+.home, .menu, .away, .party, .shelf, .team, .visit { padding: clamp(80px, 10vw, 140px) 0; }
 
 /* Home */
 .home-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -173,40 +173,36 @@ section { position: relative; }
 .t-name { font-size: 18px; color: var(--cream); }
 .t-note { font-size: 15px; color: var(--mute); }
 
-/* Recent work */
-.work-head { max-width: 640px; margin-bottom: 44px; }
-.work-head h2 { margin-bottom: 14px; }
-.work-head p { color: var(--mute); }
-.work-head a { color: var(--gold); text-underline-offset: 3px; }
-.masonry { list-style: none; padding: 0; margin: 0; columns: 3 300px; column-gap: 16px; }
-.masonry li { break-inside: avoid; margin-bottom: 16px; }
-.tile { display: block; width: 100%; padding: 0; border: 0; background: var(--olive); cursor: zoom-in; overflow: hidden; position: relative; }
-.tile img { width: 100%; height: auto; transition: transform 0.8s var(--ease), opacity 0.4s; }
-.tile:hover img { transform: scale(1.035); }
-.tile::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(217, 182, 108, 0); transition: border-color 0.4s var(--ease); pointer-events: none; }
-.tile:hover::after, .tile:focus-visible::after { border-color: rgba(217, 182, 108, 0.7); }
-.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
-.lightbox::backdrop { background: rgba(10, 11, 4, 0.92); }
-.lightbox img { max-width: 94vw; max-height: 88vh; width: auto; height: auto; }
-.lb-close { position: absolute; top: -56px; right: 0; width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--night); display: grid; place-items: center; cursor: pointer; }
-.lb-close .ic { width: 20px; height: 20px; }
-@media (prefers-reduced-motion: no-preference) {
-  .lightbox[open] { animation: lb-in 0.4s var(--ease); }
-  @keyframes lb-in { from { opacity: 0; transform: scale(0.97); } }
-}
-
 /* Mobile visits and parties */
 .away { background:
   radial-gradient(70% 90% at 0% 0%, rgba(217, 182, 108, 0.09), transparent 60%),
   var(--olive-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.away-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.away-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.away-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; }
 .away-main h2 { margin-bottom: 18px; }
-.away-main p { color: var(--mute); max-width: 46ch; margin-bottom: 30px; font-size: 18px; }
-.away-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
-.away-list li { padding-left: 22px; border-left: 1px solid rgba(217, 182, 108, 0.45); }
-.away-list h3 { font-size: 24px; color: var(--gold); margin-bottom: 4px; }
-.away-list p { color: var(--mute); margin: 0; }
-.away-list a { color: var(--cream); text-underline-offset: 3px; }
+.away-main p { color: var(--mute); max-width: 48ch; font-size: 18px; }
+.away-main .away-what { color: var(--cream); font-family: var(--serif); font-size: 22px; line-height: 1.4; margin: 26px 0 32px; padding-left: 22px; border-left: 1px solid rgba(217, 182, 108, 0.55); }
+
+/* Spa parties: copy left, photo dropped a little lower on the right */
+.party { background: var(--night); }
+.party-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.party-main h2 { margin-bottom: 18px; }
+.party-lede { color: var(--mute); font-size: 18px; max-width: 46ch; }
+.party-list { list-style: none; padding: 0; margin: 34px 0 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.party-list li { padding-top: 16px; border-top: 1px solid var(--line); }
+.party-list h3 { font-size: 22px; color: var(--gold); margin-bottom: 6px; }
+.party-list p { color: var(--mute); margin: 0; font-size: 16px; }
+.party-photo { margin-top: clamp(0px, 6vw, 80px); }
+.party-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+
+/* Oranique collagen, sold at the spa */
+.shelf { background: var(--olive-2); border-top: 1px solid var(--line); }
+.shelf-in { display: grid; justify-items: center; text-align: center; }
+.shelf-in img { width: min(260px, 64vw); aspect-ratio: 600 / 650; object-fit: cover; margin-bottom: 28px; box-shadow: 0 30px 60px rgba(5, 6, 1, 0.5); }
+.shelf-in h2 { margin-bottom: 14px; }
+.shelf-in p { color: var(--mute); max-width: 52ch; }
+.shelf-link { color: var(--gold); text-decoration: none; letter-spacing: 0.08em; margin-top: 10px; }
+.shelf-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Meet the team. Portraits are black and white and fade into --night, like the spa's own poster. */
 .team { background: var(--night); }
@@ -281,7 +277,10 @@ address .ic { color: var(--gold); width: 22px; height: 22px; margin-top: 2px; }
   .nav { gap: 22px; }
   .nav > a:not(.btn) { font-size: 14px; }
   .hero-in { grid-template-columns: 1fr 0.9fr; }
-  .away-in { grid-template-columns: 1fr; }
+  .away-in, .party-in { grid-template-columns: 1fr; }
+  .away-photo img, .party-photo img { aspect-ratio: 4 / 3; }
+  .party-photo { margin-top: 0; }
+  .party-list { grid-template-columns: 1fr; }
   .foot-in { grid-template-columns: 1fr 1fr; }
 }
 
@@ -315,8 +314,6 @@ address .ic { color: var(--gold); width: 22px; height: 22px; margin-top: 2px; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs button { scroll-snap-align: start; }
   .panel-photo img { aspect-ratio: 4 / 3; }
-  .masonry { columns: 2 150px; column-gap: 10px; }
-  .masonry li { margin-bottom: 10px; }
   .crew { grid-template-columns: 1fr; gap: 40px; }
   .member, .member-lead { grid-template-columns: 124px minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; gap: 6px 18px; padding-bottom: 0; border-bottom: 0; }
   .member-lead { padding-bottom: 40px; border-bottom: 1px solid var(--line); }

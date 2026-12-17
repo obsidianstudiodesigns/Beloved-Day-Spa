@@ -10,7 +10,7 @@ Designed by [Obsidian Studio Designs](https://obsidianstudiodesigns.co.za/).
 
 The HTML pages are generated. Do not edit `index.html`, `privacy.html`, `terms.html` or `404.html` by hand.
 
-- `tools/build.py` holds all the words, phone numbers, the treatment menu, the team and the gallery list. Edit it, then run:
+- `tools/build.py` holds all the words, phone numbers, the treatment menu and the team. Edit it, then run:
 
   ```
   python tools/build.py
@@ -30,7 +30,6 @@ Fonts are self-hosted in `assets/fonts/` (Marcellus, Albert Sans, Pinyon Script,
 
 - **Phone numbers or team:** `SALON`, `TEAM` near the top of `tools/build.py`.
 - **Treatments:** the `MENU` list in `tools/build.py`. Each tab has a photo, a short intro and groups of treatments with optional notes.
-- **Gallery:** add the photo to `research/fb/`, add a crop to `WORK` in `tools/make_assets.py`, add the same name and a description to `WORK` in `tools/build.py`, run both scripts.
 - **Share preview (WhatsApp/Facebook):** `assets/img/og-image.jpg`, made by `make_assets.py`. WhatsApp caches previews, so a changed image can take a while to show.
 
 ## To confirm with the client
@@ -42,9 +41,11 @@ Fonts are self-hosted in `assets/fonts/` (Marcellus, Albert Sans, Pinyon Script,
 - Marietjie's number: most flyers say 064 682 2939, but the spa party flyer says 064 628 2939. The site uses 064 682 2939.
 - Mirriam's name: the team poster spells it Mirriam, the holiday flyer spells it Miriam. The site uses Mirriam.
 - The mobile service ("We can come to you"): the site says anywhere in Middelburg, books through Chantal's number as on the flyer, and shows no call-out fee.
-- Whether the girly spa parties are for adults, children or both. The site does not say.
+- That the spa sells Oranique Pure Collagen. It is shown near the bottom of the page because its flyer came with the others.
+- "Open for business through the holiday season" is in the home section facts. Remove it in January.
+- Lash and waxing bookings go to Chantal's number (076 788 0230), because that is the number on those flyers.
+- Pictures in the home section, the Lashes, Nails and Waxing tabs, the mobile and party sections and the collagen block are cut from the spa's flyers (`research/zip`, crops in `FLYERS` in `tools/make_assets.py`).
 - The wax list was read from the flyer; "Half leg wax" is a best guess at one line.
-- The NB Lashes Brow & Beauty Studio (Delmas) story in the "A salon that makes you feel at home" section.
-- Whether nblashesmdb@gmail.com is still the right email.
+- A new email address. The old one (nblashesmdb@gmail.com) belonged to NB Lashes, so no email is shown. Set `EMAIL` in `tools/build.py` and rebuild to show one.
 - The Fresha booking link on Facebook is dead (410), and the WhatsApp group linked there is the old Delmas group, so neither is used.
 - A custom domain, if they want one. Then update `SITE` in `tools/build.py`, rebuild, and add a CNAME.

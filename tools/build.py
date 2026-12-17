@@ -14,7 +14,11 @@ NAME = "Beloved Spa"
 LEGAL_NAME = "Beloved Day Spa"
 TAGLINE = "Relax. Renew. Beloved."
 SALON_SHOWN, SALON_TEL = "066 222 3372", "+27662223372"
-EMAIL = "nblashesmdb@gmail.com"
+# The spa's own email address. Left empty: the old one belonged to NB Lashes. Once set, it shows on every page.
+EMAIL = ""
+EMAIL_SUFFIX = f', email <a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
+EMAIL_OR = f' or <a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
+EMAIL_ROW = f'<a href="mailto:{EMAIL}"><svg></svg><span>{EMAIL}</span></a>' if EMAIL else ""
 STREET = "8 Rivier Street"
 TOWN = "Middelburg"
 PROVINCE = "Mpumalanga"
@@ -33,14 +37,16 @@ TEAM = [
     ("Chantal", "Engelbrecht", "Somatologist", "076 788 0230", "27767880230", "team-chantal"),
 ]
 # Chantal's number is the one on the spa's mobile, lash and waxing flyers
-MOBILE_WA = "27767880230"
+CHANTAL_WA = "27767880230"
+# Treatment tabs whose flyer gives Chantal's number; the rest book through the salon line
+TAB_WA = {"lashes": CHANTAL_WA, "waxing": CHANTAL_WA}
 LASH_FROM = "R330"
 
 # Treatment menu, from the flyer and the Facebook posts.
 # (id, tab label, photo, photo alt, intro, [(group heading or None, [(treatment, note or "")])])
 MENU = [
-    ("lashes", "Lashes", "menu-lashes", "Close-up of full, fluffy lash extensions on a client's brown eye",
-     f"Every set is mapped to your eye shape, from barely-there to full glamour. Full sets start at {LASH_FROM}.",
+    ("lashes", "Lashes", "flyer-lashes", "Close-up of a green eye with long, full lash extensions",
+     f"Classic, hybrid and volume sets, each mapped to your eye shape. Full sets start at {LASH_FROM}.",
      [(None, [
          ("Classic lashes", "One extension on each natural lash. Soft, natural definition."),
          ("Volume lashes", "Fans of fine lashes for a full, fluffy look."),
@@ -63,7 +69,7 @@ MENU = [
          ("Dermaplaning", "Gently lifts dead skin and fine facial hair for a smooth finish."),
          ("Pico laser", "Ask us whether it suits your skin and what it can treat."),
      ])]),
-    ("nails", "Nails & feet", "menu-nails", "Hands with yellow and floral nail art on a leopard print cloth",
+    ("nails", "Nails & feet", "flyer-nails", "Almond nails with red polka dot French tips and painted blueberries",
      "Rubber base manicures, pretty toes and pedicures, with nail art if you like.",
      [("Nails", [
          ("Rubber base, no tips", ""),
@@ -104,33 +110,16 @@ MENU = [
           ("Full body deep tissue", ""),
           ("Full body lymph drainage", ""),
       ])]),
-    ("waxing", "Waxing", "menu-waxing", "Warm golden wax dripping from a spatula into a wax pot",
-     "Quick, careful waxing for face and body.",
+    ("waxing", "Waxing", "flyer-waxing", "Smooth legs beside a jar of warm honey wax, a frangipani and hot stones",
+     "For all your waxing needs, visit Chantal. Smooth skin, longer lasting results and confidence you'll love.",
      [("Face", [
          ("Lip wax", ""), ("Chin wax", ""), ("Nose wax", ""), ("Ear wax", ""), ("Full face wax", ""),
      ]),
       ("Body", [
           ("Under arm wax", ""), ("Full arm wax", ""), ("Half leg wax", ""), ("Full leg wax", ""),
-          ("Bikini wax", ""), ("Brazilian wax", ""),
+          ("Bikini wax", ""),
+          ("Brazilian wax", "Removes hair from the root for longer smoothness, finer and softer regrowth, fewer ingrown hairs and no more razor bumps."),
       ])]),
-]
-
-# Recent work, all from the spa's Facebook page: (photo, alt)
-WORK = [
-    ("work-lash-brown", "Mega volume lashes on a dark brown eye"),
-    ("work-nails-aqua", "Almond nails in aqua and white with silver detail"),
-    ("work-lash-hazel", "Client smiling with soft volume lashes and shaped brows"),
-    ("work-toes", "Pedicure with nude toes and gold accents"),
-    ("work-lash-violet", "Lash set with a touch of violet on a green eye"),
-    ("work-nails-leopard", "White nails with leopard print and black tips"),
-    ("work-facial", "Before and after a facial, skin brighter and clearer"),
-    ("work-nails-dots", "Pink nails with dotted and floral art"),
-    ("work-lash-blue", "Fluffy lashes on a blue eye"),
-    ("work-toes-pink", "Hot pink toes with sparkle detail"),
-    ("work-brows", "Freshly shaped and tinted brows"),
-    ("work-nails-pink", "Hot pink and glitter nails"),
-    ("work-nails-berry", "Red polka dot French tips with painted blueberries"),
-    ("work-nails-blossom", "Hot pink almond nails with hand-painted blossoms"),
 ]
 
 e = html.escape
@@ -156,7 +145,7 @@ def img(name, alt, cls="", eager=False, sizes=None):
 
 
 ICON_FILES = {"whatsapp": "whatsapp-logo", "phone": "phone", "pin": "map-pin", "facebook": "facebook-logo",
-              "envelope": "envelope-simple", "list": "list", "x": "x", "language": "translate", "clock": "clock", "car": "car"}
+              "envelope": "envelope-simple", "list": "list", "x": "x", "language": "translate", "clock": "clock", "car": "car", "calendar": "calendar-check"}
 # Phosphor icons (regular weight, MIT licence), copied from @phosphor-icons/core into tools/icons
 ICON = {k: (ROOT / "tools/icons" / f"{v}.svg").read_text().split("<svg", 1)[1].split(">", 1)[1].rsplit("</svg>", 1)[0]
         for k, v in ICON_FILES.items()}
@@ -208,7 +197,7 @@ def head(title, desc, path="", og_alt="Beloved Spa logo beside dark green velvet
 
 def header(home=True):
     base = "" if home else "./"
-    links = [("treatments", "Treatments"), ("work", "Recent work"), ("team", "Our team"), ("visit", "Visit")]
+    links = [("treatments", "Treatments"), ("mobile", "We come to you"), ("team", "Our team"), ("visit", "Visit")]
     nav = "".join(f'<a href="{base}#{i}">{t}</a>' for i, t in links)
     return f"""<header class="top" data-top>
   <div class="wrap top-in">
@@ -241,7 +230,7 @@ def footer():
     </div>
     <div class="foot-col">
       <p class="foot-h">Around the site</p>
-      <p><a href="./#treatments">Treatments</a><br><a href="./#work">Recent work</a><br><a href="./#team">Our team</a></p>
+      <p><a href="./#treatments">Treatments</a><br><a href="./#mobile">We come to you</a><br><a href="./#team">Our team</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-h">Follow</p>
@@ -276,7 +265,7 @@ def menu_section():
         <h3>{e(label)}</h3>
         <p class="panel-intro">{e(intro)}</p>
         <div class="t-list{cols}">{''.join(body)}</div>
-        <a class="btn btn-line" href="{wa(SALON_WA, msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
+        <a class="btn btn-line" href="{wa(TAB_WA.get(mid, SALON_WA), msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
       </div>
     </div>""")
     return f"""<section class="menu" id="treatments" aria-labelledby="menu-h">
@@ -286,26 +275,6 @@ def menu_section():
     <div class="tabs" role="tablist" aria-label="Treatment groups">{''.join(tabs)}</div>
     <div class="panels">{''.join(panels)}</div>
   </div>
-</section>
-"""
-
-
-def work_section():
-    tiles = "".join(
-        f'<li><button type="button" class="tile" data-full="assets/img/{p}.webp" data-alt="{e(a)}" aria-label="Enlarge: {e(a)}">{img(p, a)}</button></li>'
-        for p, a in WORK)
-    return f"""<section class="work" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="work-head">
-      <h2 id="work-h">Recent work</h2>
-      <p>Real clients, photographed in the chair. There is plenty more on <a href="{FACEBOOK}" target="_blank" rel="noopener">our Facebook page</a>.</p>
-    </div>
-    <ul class="masonry">{tiles}</ul>
-  </div>
-  <dialog class="lightbox" data-lightbox aria-label="Photo">
-    <button type="button" class="lb-close" data-close>{icon('x')}<span class="sr">Close</span></button>
-    <img src="" alt="" data-lb-img>
-  </dialog>
 </section>
 """
 
@@ -345,19 +314,46 @@ def team_section():
 
 def away_section():
     mobile_msg = "Hi Beloved Spa, I would like to book a mobile treatment."
-    party_msg = "Hi Beloved Spa, I would like to ask about a spa party or group booking."
-    return f"""<section class="away" aria-labelledby="away-h">
+    return f"""<section class="away" id="mobile" aria-labelledby="away-h">
   <div class="wrap away-in">
+    <figure class="away-photo frame">{img('flyer-mobile', 'A smiling woman in a white robe relaxing in a chair on a sunny patio')}</figure>
     <div class="away-main">
       <h2 id="away-h">We can come to you</h2>
-      <p>Rather stay home? We bring manicures and pedicures, massages, facials, waxing and lashes to your home, office, hotel or lodge anywhere in {TOWN}, so you can relax in your own space.</p>
-      <a class="btn btn-gold" href="{wa(MOBILE_WA, mobile_msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
+      <p>You do not have to leave the house to relax this December. We come to your home, office, hotel or lodge in {TOWN}, so you can take a break in the comfort of your own space. Or visit the spa by appointment.</p>
+      <p class="away-what">Manicures and pedicures, massages, facials, waxing, lashes and more.</p>
+      <a class="btn btn-gold" href="{wa(CHANTAL_WA, mobile_msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
     </div>
-    <ul class="away-list">
-      <li><h3>Girly spa parties</h3><p>Facials, manicures, pedicures and plenty of pampering with your friends.</p></li>
-      <li><h3>Couple treatments</h3><p>Side by side, for two people who both need a break.</p></li>
-      <li><h3>Group events</h3><p>Birthdays, bridal showers, staff days or any occasion. <a href="{wa(MOBILE_WA, party_msg)}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></li>
-    </ul>
+  </div>
+</section>
+"""
+
+
+def party_section():
+    party_msg = "Hi Beloved Spa, I would like to ask about a spa party or group booking."
+    return f"""<section class="party" aria-labelledby="party-h">
+  <div class="wrap party-in">
+    <div class="party-main">
+      <h2 id="party-h">Girly spa parties</h2>
+      <p class="party-lede">Relax, unwind and enjoy with your friends. Facials, manicures, pedicures, relaxation and more, so everyone can pamper, laugh and make memories.</p>
+      <ul class="party-list">
+        <li><h3>Couple treatments</h3><p>Side by side, for two people who both need a break.</p></li>
+        <li><h3>Group events</h3><p>Birthdays, bridal showers, staff days or any other occasion.</p></li>
+      </ul>
+      <a class="btn btn-gold" href="{wa(SALON_WA, party_msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
+    </div>
+    <figure class="party-photo frame">{img('flyer-party', 'A smiling girl in a pink face mask holding cucumber slices over her eyes')}</figure>
+  </div>
+</section>
+"""
+
+
+def shelf_section():
+    return f"""<section class="shelf" aria-labelledby="shelf-h">
+  <div class="wrap shelf-in">
+    {img('flyer-collagen', 'A black pouch of Oranique Pure Collagen on a dark stone')}
+    <h2 id="shelf-h">Oranique Pure Collagen</h2>
+    <p>Hydrolysed bovine collagen peptides with clear usage and practical pack sizes. A 30 day supply comes in a 300 g pouch. Ask us about it at your next visit.</p>
+    <a class="shelf-link" href="https://oranique.co.za/" target="_blank" rel="noopener">oranique.co.za</a>
   </div>
 </section>
 """
@@ -365,12 +361,12 @@ def away_section():
 
 def index():
     title = "Beloved Spa | Lashes, Nails, Facials & Massage in Middelburg"
-    desc = "Lashes, brows, nails, pedicures, facials, massages and waxing at 8 Rivier Street, Middelburg, Mpumalanga. Book on WhatsApp."
+    desc = "Lashes, nails, facials, massages and waxing at 8 Rivier Street, Middelburg, or at your home. Spa parties and couple treatments too. Book on WhatsApp."
     ld = {
         "@context": "https://schema.org", "@type": "DaySpa", "name": LEGAL_NAME, "alternateName": NAME,
         "slogan": TAGLINE, "description": desc, "url": SITE,
         "image": SITE + "assets/img/og-image.jpg", "logo": SITE + "icon-512.png",
-        "telephone": SALON_TEL, "email": EMAIL, "priceRange": "$$", "currenciesAccepted": "ZAR",
+        "telephone": SALON_TEL, **({"email": EMAIL} if EMAIL else {}), "priceRange": "$$", "currenciesAccepted": "ZAR",
         "knowsLanguage": ["en", "af"],
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": TOWN,
                     "addressRegion": PROVINCE, "postalCode": POSTCODE, "addressCountry": "ZA"},
@@ -417,17 +413,17 @@ def index():
 <section class="home" aria-labelledby="home-h">
   <div class="wrap home-in">
     <figure class="home-photo frame">
-      {img('salon-room', 'A treatment bed with white linen and a green velvet throw in a softly lit room')}
+      {img('flyer-towels', 'Rolled towels with a frangipani, a glowing candle and hot stones')}
     </figure>
     <div class="home-copy">
       <h2 id="home-h">A salon that makes you feel at home</h2>
       <p>Beloved Spa is a place to relax and simply enjoy being pampered. Come in for a fresh lash set before a big weekend, a pedicure, or an hour of hot stones when life has been a lot.</p>
-      <p>Many of our lash and brow clients know us from NB Lashes Brow &amp; Beauty Studio in Delmas. That chapter closed in October, and the same careful work now carries on here in Middelburg, with facials, massages and waxing under the same roof.</p>
       <ul class="facts">
         <li>{icon('pin')}<span>{STREET}, {TOWN}</span></li>
         <li>{icon('language')}<span>We speak Afrikaans and English</span></li>
         <li>{icon('clock')}<span>By appointment, so your time is yours</span></li>
         <li>{icon('car')}<span>Mobile treatments anywhere in {TOWN}</span></li>
+        <li>{icon('calendar')}<span>Open for business through the holiday season</span></li>
       </ul>
     </div>
   </div>
@@ -435,8 +431,9 @@ def index():
 
 {menu_section()}
 {away_section()}
-{work_section()}
+{party_section()}
 {team_section()}
+{shelf_section()}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="wrap visit-in">
     <div class="visit-copy">
@@ -444,7 +441,7 @@ def index():
       <address>
         <a href="{MAP}" target="_blank" rel="noopener">{icon('pin')}<span>{STREET}<br>{TOWN}, {PROVINCE} {POSTCODE}</span></a>
         <a href="tel:{SALON_TEL}">{icon('phone')}<span>{SALON_SHOWN}</span></a>
-        <a href="mailto:{EMAIL}">{icon('envelope')}<span>{EMAIL}</span></a>
+        {EMAIL_ROW.replace('<svg></svg>', icon('envelope'))}
         <a href="{FACEBOOK}" target="_blank" rel="noopener">{icon('facebook')}<span>Beloved Day Spa on Facebook</span></a>
       </address>
       <a class="btn btn-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a>
@@ -487,7 +484,7 @@ def legal(slug, title, desc, body):
 PRIVACY = f"""
 <p>{LEGAL_NAME} ("Beloved Spa", "we") respects your privacy. This policy explains what personal information we collect through this website and when you book with us, and how we handle it under the Protection of Personal Information Act, 2013 (POPIA).</p>
 <h2>Who we are</h2>
-<p>{LEGAL_NAME}, {STREET}, {TOWN}, {PROVINCE}. Phone {SALON_SHOWN}, email <a href="mailto:{EMAIL}">{EMAIL}</a>. We are the responsible party for the information described here.</p>
+<p>{LEGAL_NAME}, {STREET}, {TOWN}, {PROVINCE}. Phone {SALON_SHOWN}{EMAIL_SUFFIX}. We are the responsible party for the information described here.</p>
 <h2>What we collect</h2>
 <p>This website has no forms, accounts or tracking cookies, and we do not run analytics on it. We only receive personal information when you choose to contact us:</p>
 <ul>
@@ -510,7 +507,7 @@ PRIVACY = f"""
 <h2>Keeping it safe</h2>
 <p>Client details are kept on our own phones and records, which are protected and only used by our therapists.</p>
 <h2>Your rights</h2>
-<p>You may ask what information we hold about you, ask us to correct or delete it, or object to how we use it. Contact us on {SALON_SHOWN} or <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are unhappy with our answer you may complain to the Information Regulator at <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">inforegulator.org.za</a>.</p>
+<p>You may ask what information we hold about you, ask us to correct or delete it, or object to how we use it. Contact us on {SALON_SHOWN}{EMAIL_OR}. If you are unhappy with our answer you may complain to the Information Regulator at <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">inforegulator.org.za</a>.</p>
 <h2>Changes</h2>
 <p>We may update this policy from time to time. The date at the top shows the latest version.</p>
 """
@@ -530,7 +527,7 @@ TERMS = f"""
 <h2>This website</h2>
 <p>We work to keep the information here correct, but treatments and details can change. Confirm anything important with us before your visit. Links to other websites, such as WhatsApp, Facebook and Google Maps, are provided for convenience and are governed by those services' own terms.</p>
 <h2>Contact</h2>
-<p>{LEGAL_NAME}, {STREET}, {TOWN}. Phone {SALON_SHOWN}, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>{LEGAL_NAME}, {STREET}, {TOWN}. Phone {SALON_SHOWN}{EMAIL_SUFFIX}.</p>
 """
 
 

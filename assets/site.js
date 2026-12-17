@@ -74,22 +74,4 @@
       });
     });
   }
-
-  /* Recent work lightbox */
-  const box = $("[data-lightbox]");
-  if (box && typeof box.showModal === "function") {
-    const pic = $("[data-lb-img]", box);
-    let opener = null;
-    $$(".tile").forEach((tile) => tile.addEventListener("click", () => {
-      opener = tile;
-      pic.src = tile.dataset.full;
-      pic.alt = tile.dataset.alt;
-      box.showModal();
-    }));
-    $("[data-close]", box).addEventListener("click", () => box.close());
-    box.addEventListener("click", (ev) => { if (ev.target === box) box.close(); });
-    box.addEventListener("close", () => { if (opener) opener.focus(); });
-  } else {
-    $$(".tile").forEach((tile) => tile.addEventListener("click", () => window.open(tile.dataset.full, "_blank", "noopener")));
-  }
 })();

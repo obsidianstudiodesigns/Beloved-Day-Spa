@@ -35,30 +35,25 @@ def save(im, name, width=None, q=80):
     return im
 
 
-# Real work from the Facebook page: (output name, source, crop box as fractions, width)
+# Treatment photos from the Facebook page: (output name, source, crop box as fractions, width)
 WORK = [
-    ("menu-lashes", "p35", (0.30, 0.24, 1.00, 1.00), 900),
     ("menu-brows", "p31", (0.00, 0.33, 0.84, 1.00), 900),
-    ("menu-nails", "p19", (0.00, 0.00, 1.00, 0.63), 900),
-    ("work-lash-brown", "p34", (0.00, 0.00, 0.66, 0.66), 760),
-    ("work-lash-violet", "p32", (0.00, 0.00, 1.00, 0.63), 760),
-    ("work-lash-blue", "p36", (0.37, 0.00, 1.00, 1.00), 760),
-    ("work-lash-hazel", "p02", (0.02, 0.30, 0.84, 0.90), 760),
-    ("work-nails-aqua", "p38", (0.38, 0.00, 1.00, 1.00), 760),
-    ("work-nails-leopard", "p03", (0.34, 0.42, 1.00, 0.98), 760),
-    ("work-nails-dots", "p18", (0.00, 0.55, 1.00, 1.00), 760),
-    ("work-toes", "p08", (0.00, 0.40, 1.00, 0.98), 760),
-    ("work-toes-pink", "p13", (0.03, 0.64, 0.97, 0.985), 760),
-    ("work-facial", "p01", (0.00, 0.37, 1.00, 0.985), 760),
-    ("work-brows", "p30", (0.00, 0.60, 1.00, 1.00), 760),
-    ("work-nails-pink", "p21", (0.00, 0.00, 0.56, 1.00), 760),
 ]
 for name, src, box, width in WORK:
     save(crop_frac(load(RAW / "fb" / f"{src}.jpg"), box), name, width)
 
-# Two more nail sets from the spa's WhatsApp posts (research/zip), cropped clear of the logo badge
-save(load(RAW / "zip" / "z07.jpg").crop((40, 430, 1040, 1190)), "work-nails-berry", 760)
-save(load(RAW / "zip" / "z02.jpg").crop((548, 372, 1066, 930)), "work-nails-blossom", 760)
+# Pictures cut from the spa's own flyers (research/zip), clear of their text and badges
+FLYERS = [
+    ("flyer-lashes", "z01", (560, 0, 1079, 430), 900),      # eyelash extensions flyer
+    ("flyer-waxing", "z04", (620, 690, 1254, 1105), 900),   # waxing flyer
+    ("flyer-nails", "z07", (40, 430, 1040, 1190), 900),     # red polka dot nails
+    ("flyer-towels", "z03", (0, 500, 480, 858), 900),       # holiday season flyer
+    ("flyer-mobile", "z08", (490, 0, 790, 425), 640),       # mobile services flyer
+    ("flyer-party", "z06", (0, 440, 480, 1010), 640),       # girly spa parties flyer
+    ("flyer-collagen", "z00", (330, 280, 930, 930), 640),   # Oranique Pure Collagen
+]
+for name, src, box, width in FLYERS:
+    save(load(RAW / "zip" / f"{src}.jpg").crop(box), name, width, 84)
 
 # Team portraits, cut from the spa's own team poster (research/team-poster.jpg).
 # Gold strokes from the poster are painted out, and each portrait fades into the page colour
@@ -82,10 +77,8 @@ for name, box in TEAM_BOXES.items():
 
 # Generated scenes
 gen = lambda n: load(RAW / "gen" / f"{n}.png")
-save(gen("room"), "salon-room", 1264, 80)
 save(gen("massage"), "menu-massage", 900)
 save(gen("facial"), "menu-facial", 900)
-save(gen("wax"), "menu-waxing", 900)
 
 backdrop = gen("backdrop")
 save(backdrop, "backdrop-wide", 1920, 72)
