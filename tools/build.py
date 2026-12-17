@@ -24,18 +24,23 @@ MAP_EMBED = "https://maps.google.com/maps?q=" + urllib.parse.quote("8 Rivier Str
 FACEBOOK = "https://www.facebook.com/profile.php?id=61564668850831"
 STUDIO = "https://obsidianstudiodesigns.co.za/"
 
-# Therapists from the spa's own flyer: (name, shown number, international number)
+# The team, from the spa's team poster and flyers:
+# (first name, surname, role, shown number, international number, portrait)
 TEAM = [
-    ("Marietjie", "064 682 2939", "27646822939"),
-    ("Nicolette", "082 722 3514", "27827223514"),
-    ("Chantelle", "076 788 0230", "27767880230"),
+    ("Marietjie", "van der Merwe", "Owner and massage therapist", "064 682 2939", "27646822939", "team-marietjie"),
+    ("Nicolette", "Badenhorst", "Lash and nail technician", "082 722 3514", "27827223514", "team-nicolette"),
+    ("Mirriam", "Mthombeni", "Massage therapist", "071 277 4340", "27712774340", "team-mirriam"),
+    ("Chantal", "Engelbrecht", "Somatologist", "076 788 0230", "27767880230", "team-chantal"),
 ]
+# Chantal's number is the one on the spa's mobile, lash and waxing flyers
+MOBILE_WA = "27767880230"
+LASH_FROM = "R330"
 
 # Treatment menu, from the flyer and the Facebook posts.
 # (id, tab label, photo, photo alt, intro, [(group heading or None, [(treatment, note or "")])])
 MENU = [
     ("lashes", "Lashes", "menu-lashes", "Close-up of full, fluffy lash extensions on a client's brown eye",
-     "Every set is mapped to your eye shape, from barely-there to full glamour.",
+     f"Every set is mapped to your eye shape, from barely-there to full glamour. Full sets start at {LASH_FROM}.",
      [(None, [
          ("Classic lashes", "One extension on each natural lash. Soft, natural definition."),
          ("Volume lashes", "Fans of fine lashes for a full, fluffy look."),
@@ -124,6 +129,8 @@ WORK = [
     ("work-toes-pink", "Hot pink toes with sparkle detail"),
     ("work-brows", "Freshly shaped and tinted brows"),
     ("work-nails-pink", "Hot pink and glitter nails"),
+    ("work-nails-berry", "Red polka dot French tips with painted blueberries"),
+    ("work-nails-blossom", "Hot pink almond nails with hand-painted blossoms"),
 ]
 
 e = html.escape
@@ -149,7 +156,7 @@ def img(name, alt, cls="", eager=False, sizes=None):
 
 
 ICON_FILES = {"whatsapp": "whatsapp-logo", "phone": "phone", "pin": "map-pin", "facebook": "facebook-logo",
-              "envelope": "envelope-simple", "list": "list", "x": "x", "language": "translate", "clock": "clock"}
+              "envelope": "envelope-simple", "list": "list", "x": "x", "language": "translate", "clock": "clock", "car": "car"}
 # Phosphor icons (regular weight, MIT licence), copied from @phosphor-icons/core into tools/icons
 ICON = {k: (ROOT / "tools/icons" / f"{v}.svg").read_text().split("<svg", 1)[1].split(">", 1)[1].rsplit("</svg>", 1)[0]
         for k, v in ICON_FILES.items()}
@@ -201,7 +208,7 @@ def head(title, desc, path="", og_alt="Beloved Spa logo beside dark green velvet
 
 def header(home=True):
     base = "" if home else "./"
-    links = [("treatments", "Treatments"), ("work", "Recent work"), ("book", "Book"), ("visit", "Visit")]
+    links = [("treatments", "Treatments"), ("work", "Recent work"), ("team", "Our team"), ("visit", "Visit")]
     nav = "".join(f'<a href="{base}#{i}">{t}</a>' for i, t in links)
     return f"""<header class="top" data-top>
   <div class="wrap top-in">
@@ -234,7 +241,7 @@ def footer():
     </div>
     <div class="foot-col">
       <p class="foot-h">Around the site</p>
-      <p><a href="./#treatments">Treatments</a><br><a href="./#work">Recent work</a><br><a href="./#book">Book</a></p>
+      <p><a href="./#treatments">Treatments</a><br><a href="./#work">Recent work</a><br><a href="./#team">Our team</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-h">Follow</p>
@@ -275,7 +282,7 @@ def menu_section():
     return f"""<section class="menu" id="treatments" aria-labelledby="menu-h">
   <div class="wrap">
     <h2 id="menu-h">Treatments</h2>
-    <p class="lede">Prices depend on the look you want, so send us a WhatsApp for a quote before you book.</p>
+    <p class="lede">Lash extensions start at {LASH_FROM}. Everything else depends on what you choose, so send us a WhatsApp for a quote before you book.</p>
     <div class="tabs" role="tablist" aria-label="Treatment groups">{''.join(tabs)}</div>
     <div class="panels">{''.join(panels)}</div>
   </div>
@@ -303,23 +310,54 @@ def work_section():
 """
 
 
+def person(n, sur, role, shown, num, photo, lead=False):
+    msg = f"Hi {n}, I would like to book an appointment at Beloved Spa."
+    return f"""<li class="member{' member-lead' if lead else ''}">
+      <img class="m-photo" src="assets/img/{photo}.webp" width="640" height="800" alt="Portrait of {e(n)} {e(sur)}" loading="lazy" decoding="async">
+      <div class="m-text">
+        <h3 class="m-name"><span class="m-first">{e(n)}</span> {e(sur)}</h3>
+        <p class="m-role">{e(role)}</p>
+        <a class="m-num" href="tel:+{num}">{shown}</a>
+        <span class="m-acts">
+          <a class="btn btn-gold" href="{wa(num, msg)}" target="_blank" rel="noopener">{icon('whatsapp')}WhatsApp {e(n)}</a>
+          <a class="btn btn-line" href="tel:+{num}">{icon('phone')}Call</a>
+        </span>
+      </div>
+    </li>"""
+
+
 def team_section():
-    rows = "".join(f"""<li class="person">
-      <span class="p-name">{e(n)}</span>
-      <a class="p-num" href="tel:+{num}">{shown}</a>
-      <span class="p-acts">
-        <a class="btn btn-gold" href="{wa(num, f'Hi {n}, I would like to book an appointment at Beloved Spa.')}" target="_blank" rel="noopener">{icon('whatsapp')}WhatsApp</a>
-        <a class="btn btn-line" href="tel:+{num}">{icon('phone')}Call</a>
-      </span>
-    </li>""" for n, shown, num in TEAM)
-    return f"""<section class="book" id="book" aria-labelledby="book-h">
-  <div class="wrap book-in">
-    <div class="book-intro">
-      <h2 id="book-h">Book with us</h2>
-      <p>WhatsApp the therapist who usually looks after you, or the salon line, and we will find you a time.</p>
-      <p class="salon-line">Salon line <a href="tel:{SALON_TEL}">{SALON_SHOWN}</a></p>
+    lead, *rest = TEAM
+    return f"""<section class="team" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="team-head">
+      <h2 id="team-h">Meet the team</h2>
+      <p>Four of us look after you at Beloved Spa. WhatsApp the person who usually does your treatment, or the salon line on <a href="tel:{SALON_TEL}">{SALON_SHOWN}</a>, and we will find you a time.</p>
     </div>
-    <ul class="people">{rows}</ul>
+    <ul class="crew">
+      {person(*lead, lead=True)}
+      {''.join(person(*m) for m in rest)}
+    </ul>
+  </div>
+</section>
+"""
+
+
+def away_section():
+    mobile_msg = "Hi Beloved Spa, I would like to book a mobile treatment."
+    party_msg = "Hi Beloved Spa, I would like to ask about a spa party or group booking."
+    return f"""<section class="away" aria-labelledby="away-h">
+  <div class="wrap away-in">
+    <div class="away-main">
+      <h2 id="away-h">We can come to you</h2>
+      <p>Rather stay home? We bring manicures and pedicures, massages, facials, waxing and lashes to your home, office, hotel or lodge anywhere in {TOWN}, so you can relax in your own space.</p>
+      <a class="btn btn-gold" href="{wa(MOBILE_WA, mobile_msg)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
+    </div>
+    <ul class="away-list">
+      <li><h3>Girly spa parties</h3><p>Facials, manicures, pedicures and plenty of pampering with your friends.</p></li>
+      <li><h3>Couple treatments</h3><p>Side by side, for two people who both need a break.</p></li>
+      <li><h3>Group events</h3><p>Birthdays, bridal showers, staff days or any occasion. <a href="{wa(MOBILE_WA, party_msg)}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></li>
+    </ul>
   </div>
 </section>
 """
@@ -337,7 +375,8 @@ def index():
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": TOWN,
                     "addressRegion": PROVINCE, "postalCode": POSTCODE, "addressCountry": "ZA"},
         "hasMap": MAP, "sameAs": [FACEBOOK],
-        "employee": [{"@type": "Person", "name": n, "telephone": "+" + num} for n, _, num in TEAM],
+        "employee": [{"@type": "Person", "name": f"{n} {sur}", "jobTitle": role, "telephone": "+" + num}
+                     for n, sur, role, _, num, _ in TEAM],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Treatments", "itemListElement": [
             {"@type": "OfferCatalog", "name": label, "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t}}
@@ -358,7 +397,7 @@ def index():
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-h">Come spoil yourself <span class="script">you deserve it</span></h1>
-      <p>Lashes, brows, nails, facials, massages and waxing in a salon that feels like home, on {STREET} in {TOWN}.</p>
+      <p>Lashes, brows, nails, facials, massages and waxing at our salon on {STREET}, {TOWN}, or at your place.</p>
       <div class="cta">
         <a class="btn btn-gold btn-lg" href="{wa(SALON_WA, BOOK_TEXT)}" target="_blank" rel="noopener">{icon('whatsapp')}Book on WhatsApp</a>
         <a class="btn btn-line btn-lg" href="#treatments">See treatments</a>
@@ -388,12 +427,14 @@ def index():
         <li>{icon('pin')}<span>{STREET}, {TOWN}</span></li>
         <li>{icon('language')}<span>We speak Afrikaans and English</span></li>
         <li>{icon('clock')}<span>By appointment, so your time is yours</span></li>
+        <li>{icon('car')}<span>Mobile treatments anywhere in {TOWN}</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 {menu_section()}
+{away_section()}
 {work_section()}
 {team_section()}
 <section class="visit" id="visit" aria-labelledby="visit-h">

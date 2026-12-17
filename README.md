@@ -35,9 +35,14 @@ Fonts are self-hosted in `assets/fonts/` (Marcellus, Albert Sans, Pinyon Script,
 
 ## To confirm with the client
 
+- Team portraits are cut from the spa's own team poster. If they send the original photos, swap them in `tools/make_assets.py`.
 - Opening hours. Facebook only shows "Open now", so the site says "By appointment" and shows no hours.
-- Prices. None are shown; the site asks clients to WhatsApp for a quote.
-- Whether Marietjie (064 682 2939), Nicolette (082 722 3514) and Chantelle (076 788 0230) all use WhatsApp on those numbers.
+- Prices. Only "lash extensions from R330" is shown, taken from their lash flyer. Everything else asks clients to WhatsApp for a quote.
+- Whether Marietjie (064 682 2939), Nicolette (082 722 3514), Mirriam (071 277 4340) and Chantal (076 788 0230) all use WhatsApp on those numbers.
+- Marietjie's number: most flyers say 064 682 2939, but the spa party flyer says 064 628 2939. The site uses 064 682 2939.
+- Mirriam's name: the team poster spells it Mirriam, the holiday flyer spells it Miriam. The site uses Mirriam.
+- The mobile service ("We can come to you"): the site says anywhere in Middelburg, books through Chantal's number as on the flyer, and shows no call-out fee.
+- Whether the girly spa parties are for adults, children or both. The site does not say.
 - The wax list was read from the flyer; "Half leg wax" is a best guess at one line.
 - The NB Lashes Brow & Beauty Studio (Delmas) story in the "A salon that makes you feel at home" section.
 - Whether nblashesmdb@gmail.com is still the right email.

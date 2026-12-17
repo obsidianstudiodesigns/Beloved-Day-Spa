@@ -20,7 +20,7 @@
 
   /* Hide the booking dock while the footer or booking section is on screen, so it never covers links */
   if (dock && "IntersectionObserver" in window) {
-    const covers = $$(".foot, #book");
+    const covers = $$(".foot, #team");
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));

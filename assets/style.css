@@ -131,7 +131,7 @@ p { margin: 0 0 1em; }
 .frame::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217, 182, 108, 0.55); pointer-events: none; }
 
 section { position: relative; }
-.home, .menu, .work, .book, .visit { padding: clamp(80px, 10vw, 140px) 0; }
+.home, .menu, .away, .work, .team, .visit { padding: clamp(80px, 10vw, 140px) 0; }
 
 /* Home */
 .home-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -195,23 +195,43 @@ section { position: relative; }
   @keyframes lb-in { from { opacity: 0; transform: scale(0.97); } }
 }
 
-/* Book */
-.book { background:
+/* Mobile visits and parties */
+.away { background:
   radial-gradient(70% 90% at 0% 0%, rgba(217, 182, 108, 0.09), transparent 60%),
-  var(--olive-2); border-top: 1px solid var(--line); }
-.book-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 96px); }
-.book-intro h2 { margin-bottom: 18px; }
-.book-intro p { color: var(--mute); max-width: 34ch; }
-.salon-line { margin-top: 26px; color: var(--cream) !important; }
-.salon-line a { display: block; font: 400 30px/1.2 var(--serif); color: var(--gold); text-decoration: none; margin-top: 4px; }
-.people { list-style: none; padding: 0; margin: 0; }
-.person { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line); }
-.person:last-child { border-bottom: 1px solid var(--line); }
-.p-name { font: 400 clamp(32px, 3.4vw, 46px)/1 var(--serif); color: var(--cream); }
-.p-num { font-size: 18px; color: var(--mute); text-decoration: none; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
-.p-num:hover { color: var(--gold); }
-.p-acts { display: flex; gap: 10px; }
-.p-acts .btn { min-height: 44px; padding: 0 1.2em; font-size: 14px; }
+  var(--olive-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.away-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.away-main h2 { margin-bottom: 18px; }
+.away-main p { color: var(--mute); max-width: 46ch; margin-bottom: 30px; font-size: 18px; }
+.away-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+.away-list li { padding-left: 22px; border-left: 1px solid rgba(217, 182, 108, 0.45); }
+.away-list h3 { font-size: 24px; color: var(--gold); margin-bottom: 4px; }
+.away-list p { color: var(--mute); margin: 0; }
+.away-list a { color: var(--cream); text-underline-offset: 3px; }
+
+/* Meet the team. Portraits are black and white and fade into --night, like the spa's own poster. */
+.team { background: var(--night); }
+.team-head { max-width: 640px; margin-bottom: clamp(36px, 5vw, 64px); }
+.team-head h2 { margin-bottom: 14px; }
+.team-head p { color: var(--mute); }
+.team-head a { color: var(--gold); text-decoration: none; white-space: nowrap; }
+.crew { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px clamp(24px, 3vw, 48px); }
+.member { display: grid; justify-items: center; text-align: center; align-content: start; }
+.m-photo { width: 100%; max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover; }
+.m-text { display: grid; justify-items: center; margin-top: -28px; position: relative; }
+.m-name { font: 400 18px/1.2 var(--serif); color: var(--cream); letter-spacing: 0.06em; margin-bottom: 8px; }
+.m-first { display: block; font: 400 clamp(46px, 4.4vw, 60px)/1.15 var(--script); color: var(--gold); letter-spacing: 0; padding-bottom: 2px; }
+.m-role { font-style: italic; color: var(--mute); margin: 0 0 6px; }
+.m-num { color: var(--cream); text-decoration: none; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; margin-bottom: 18px; }
+.m-num:hover { color: var(--gold); }
+.m-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.m-acts .btn { min-height: 44px; padding: 0 1.2em; font-size: 14px; }
+.member-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; justify-items: start; text-align: left; gap: clamp(24px, 5vw, 72px); padding-bottom: 64px; border-bottom: 1px solid var(--line); }
+.member-lead .m-photo { max-width: 440px; justify-self: end; }
+.member-lead .m-text { justify-items: start; margin-top: 0; }
+.member-lead .m-first { font-size: clamp(64px, 6.5vw, 92px); }
+.member-lead .m-name { font-size: 22px; }
+.member-lead .m-role { font-size: 19px; }
+.member-lead .m-acts { justify-content: flex-start; }
 
 /* Visit */
 .visit-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -261,7 +281,7 @@ address .ic { color: var(--gold); width: 22px; height: 22px; margin-top: 2px; }
   .nav { gap: 22px; }
   .nav > a:not(.btn) { font-size: 14px; }
   .hero-in { grid-template-columns: 1fr 0.9fr; }
-  .book-in { grid-template-columns: 1fr; }
+  .away-in { grid-template-columns: 1fr; }
   .foot-in { grid-template-columns: 1fr 1fr; }
 }
 
@@ -297,9 +317,18 @@ address .ic { color: var(--gold); width: 22px; height: 22px; margin-top: 2px; }
   .panel-photo img { aspect-ratio: 4 / 3; }
   .masonry { columns: 2 150px; column-gap: 10px; }
   .masonry li { margin-bottom: 10px; }
-  .person { grid-template-columns: 1fr auto; padding: 22px 0; }
-  .p-acts { grid-column: 1 / -1; }
-  .p-acts .btn { flex: 1; }
+  .crew { grid-template-columns: 1fr; gap: 40px; }
+  .member, .member-lead { grid-template-columns: 124px minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; gap: 6px 18px; padding-bottom: 0; border-bottom: 0; }
+  .member-lead { padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .m-photo, .member-lead .m-photo { max-width: none; justify-self: stretch; grid-row: 1 / span 4; }
+  .m-text, .member-lead .m-text { display: contents; }
+  .m-text > * { grid-column: 2; }
+  .m-name, .member-lead .m-name { font-size: 15px; margin: 0; }
+  .m-first, .member-lead .m-first { font-size: 42px; }
+  .m-role, .member-lead .m-role { font-size: 15px; margin: 0; }
+  .m-num { margin: 0; }
+  .m-acts, .member-lead .m-acts { grid-column: 1 / -1; justify-content: stretch; margin-top: 10px; }
+  .m-acts .btn { flex: 1; }
   .map { aspect-ratio: 1; }
   .foot-in { grid-template-columns: 1fr 1fr; gap: 32px; }
   .foot-brand { grid-column: 1 / -1; }
