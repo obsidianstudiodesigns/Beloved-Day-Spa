@@ -1,0 +1,4 @@
+.claude/
+research/
+__pycache__/
+*.pyc
