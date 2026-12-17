@@ -43,6 +43,7 @@ Fonts are self-hosted in `assets/fonts/` (Marcellus, Albert Sans, Pinyon Script,
 - The mobile service ("We can come to you"): the site says anywhere in Middelburg, books through Chantal's number as on the flyer, and shows no call-out fee.
 - That the spa sells Oranique Pure Collagen. It is shown near the bottom of the page because its flyer came with the others.
 - "Open for business through the holiday season" is in the home section facts. Remove it in January.
+- The salon line (066 222 3372) was removed at the client's request. General bookings and the site's contact number now use Marietjie's number (064 682 2939); change `SALON_SHOWN` in `tools/build.py` to use another.
 - Lash and waxing bookings go to Chantal's number (076 788 0230), because that is the number on those flyers.
 - Pictures in the home section, the Lashes, Nails and Waxing tabs, the mobile and party sections and the collagen block are cut from the spa's flyers (`research/zip`, crops in `FLYERS` in `tools/make_assets.py`).
 - The wax list was read from the flyer; "Half leg wax" is a best guess at one line.

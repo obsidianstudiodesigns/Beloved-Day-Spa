@@ -13,7 +13,8 @@ UPDATED = "17 December 2026"
 NAME = "Beloved Spa"
 LEGAL_NAME = "Beloved Day Spa"
 TAGLINE = "Relax. Renew. Beloved."
-SALON_SHOWN, SALON_TEL = "066 222 3372", "+27662223372"
+# Main booking number: Marietjie, the owner. The old salon line (066 222 3372) was removed at the client's request.
+SALON_SHOWN, SALON_TEL = "064 682 2939", "+27646822939"
 # The spa's own email address. Left empty: the old one belonged to NB Lashes. Once set, it shows on every page.
 EMAIL = ""
 EMAIL_SUFFIX = f', email <a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
@@ -38,7 +39,7 @@ TEAM = [
 ]
 # Chantal's number is the one on the spa's mobile, lash and waxing flyers
 CHANTAL_WA = "27767880230"
-# Treatment tabs whose flyer gives Chantal's number; the rest book through the salon line
+# Treatment tabs whose flyer gives Chantal's number; the rest book through Marietjie
 TAB_WA = {"lashes": CHANTAL_WA, "waxing": CHANTAL_WA}
 LASH_FROM = "R330"
 
@@ -301,7 +302,7 @@ def team_section():
   <div class="wrap">
     <div class="team-head">
       <h2 id="team-h">Meet the team</h2>
-      <p>Four of us look after you at Beloved Spa. WhatsApp the person who usually does your treatment, or the salon line on <a href="tel:{SALON_TEL}">{SALON_SHOWN}</a>, and we will find you a time.</p>
+      <p>Four of us look after you at Beloved Spa. WhatsApp the person who usually does your treatment and we will find you a time.</p>
     </div>
     <ul class="crew">
       {person(*lead, lead=True)}
@@ -515,7 +516,7 @@ PRIVACY = f"""
 TERMS = f"""
 <p>These terms apply to this website and to bookings with {LEGAL_NAME} ("Beloved Spa", "we"). By booking a treatment you agree to them.</p>
 <h2>Bookings</h2>
-<p>Book by WhatsApp or phone with the salon line or your therapist. Your appointment is confirmed once we reply with a date and time.</p>
+<p>Book by WhatsApp or phone with your therapist. Your appointment is confirmed once we reply with a date and time.</p>
 <h2>Prices</h2>
 <p>Prices depend on the treatment and the look you want and may change from time to time. We will quote you before your treatment. The treatment list on this website is a guide and may change.</p>
 <h2>Changing or cancelling</h2>
