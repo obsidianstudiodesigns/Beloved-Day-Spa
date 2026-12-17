@@ -57,7 +57,6 @@ for name, src, box, width in WORK:
 
 # Generated scenes
 gen = lambda n: load(RAW / "gen" / f"{n}.png")
-save(gen("hero"), "still-life", 1100, 82)
 save(gen("room"), "salon-room", 1264, 80)
 save(gen("massage"), "menu-massage", 900)
 save(gen("facial"), "menu-facial", 900)
@@ -79,7 +78,7 @@ emblem.putalpha(mask)
 emblem.resize((720, 720), Image.LANCZOS).save(OUT / "emblem.webp", "WEBP", quality=86, method=6)
 emblem.resize((512, 512), Image.LANCZOS).quantize(colors=255, method=Image.Quantize.FASTOCTREE).save(ROOT / "icon-512.png", optimize=True)
 
-# The gold B monogram alone, lifted off the olive field by brightness
+# The gold B alone, lifted off the olive field by brightness; used for the tiny favicons
 mono = logo.crop((318, 78, 878, 556))
 lum = mono.convert("L")
 alpha = lum.point(lambda v: max(0, min(255, int((v - 72) * 255 / 95))))
@@ -87,7 +86,10 @@ mono_rgba = mono.copy()
 mono_rgba.putalpha(alpha)
 mono_rgba = mono_rgba.crop(alpha.point(lambda v: 255 if v > 40 else 0).getbbox())
 mono_rgba.thumbnail((240, 240), Image.LANCZOS)
-mono_rgba.save(OUT / "monogram.webp", "WEBP", quality=90, method=6)
+
+# Larger cut for the hero medallion and a small one for the header
+emblem.resize((1100, 1100), Image.LANCZOS).save(OUT / "logo-hero.webp", "WEBP", quality=84, method=6)
+emblem.resize((160, 160), Image.LANCZOS).save(OUT / "logo-mark.webp", "WEBP", quality=90, method=6)
 
 
 def square_icon(size, pad=0.16, round_bg=False):

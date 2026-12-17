@@ -206,7 +206,7 @@ def header(home=True):
     return f"""<header class="top" data-top>
   <div class="wrap top-in">
     <a class="brand" href="{base or './'}" aria-label="{NAME} home">
-      <img src="assets/img/monogram.webp" width="{size('monogram')[0]}" height="{size('monogram')[1]}" alt="">
+      <img src="assets/img/logo-mark.webp" width="160" height="160" alt="">
       <span>Beloved <i>Spa</i></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">{nav}
@@ -345,7 +345,7 @@ def index():
             for _, label, _, _, _, groups in MENU]},
     }
     ring_text = "Relax. Renew. Beloved. " * 3
-    page = head(title, desc, extra=f'<link rel="preload" as="image" href="assets/img/still-life.webp">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+    page = head(title, desc, extra=f'<link rel="preload" as="image" href="assets/img/logo-hero.webp">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
     page += f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 {header()}
@@ -364,14 +364,13 @@ def index():
         <a class="btn btn-line btn-lg" href="#treatments">See treatments</a>
       </div>
     </div>
-    <div class="medallion" aria-hidden="true">
-      <svg class="ring" viewBox="0 0 600 600">
+    <div class="medallion">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
         <defs><path id="ringpath" d="M300,300 m-276,0 a276,276 0 1,1 552,0 a276,276 0 1,1 -552,0"/></defs>
-        <circle class="ring-line" cx="300" cy="300" r="252" pathLength="100"/>
         <circle class="ring-line ring-outer" cx="300" cy="300" r="296" pathLength="100"/>
         <text class="ring-text"><textPath href="#ringpath" textLength="1730" lengthAdjust="spacing">{ring_text}</textPath></text>
       </svg>
-      <img class="medallion-photo" src="assets/img/still-life.webp" width="{size('still-life')[0]}" height="{size('still-life')[1]}" alt="">
+      <img class="medallion-logo" src="assets/img/logo-hero.webp" width="1100" height="1100" alt="Beloved Spa logo: a gold B with leaves in a gold ring, with the words Relax. Renew. Beloved." fetchpriority="high">
     </div>
   </div>
 </section>
@@ -380,7 +379,6 @@ def index():
   <div class="wrap home-in">
     <figure class="home-photo frame">
       {img('salon-room', 'A treatment bed with white linen and a green velvet throw in a softly lit room')}
-      <img class="home-emblem" src="assets/img/emblem.webp" width="720" height="720" alt="Beloved Spa emblem: a gold B in a ring above towels, a candle and frangipani" loading="lazy" decoding="async">
     </figure>
     <div class="home-copy">
       <h2 id="home-h">A salon that makes you feel at home</h2>
